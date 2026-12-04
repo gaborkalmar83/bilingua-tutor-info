@@ -23,9 +23,8 @@ EMAIL = "kalmariumservices@gmail.com"
 PKG = "com.bilingua.tutor"
 PLAY = "https://play.google.com/store/apps/details?id=%s&referrer=utm_source%%3Dwebsite%%26utm_medium%%3Dhero" % PKG
 TODAY = "2026-11-24"
-DESC = ("An AI language tutor that explains why. A hand-written grammar map for Dutch, German, Finnish, "
-        "Hungarian and English, plus Lucy, a tutor who corrects one thing at a time. Runs on your phone or with "
-        "your own AI provider. No account, no ads.")
+DESC = ("An AI language tutor that explains why. Grammar for Dutch, German, Finnish, Hungarian and English, "
+        "plus Lucy, who corrects one thing at a time. No account, no ads.")
 
 MAILTO_TEST = ("mailto:%s?subject=%s&body=%s" % (
     EMAIL,
@@ -49,6 +48,17 @@ BADGE = """<a class="badge" href="%s" aria-label="Get it on Google Play" rel="no
     <text x="62" y="43" fill="#fff" font-family="system-ui, Arial, sans-serif" font-size="24" font-weight="600" textLength="128" lengthAdjust="spacingAndGlyphs">Google Play</text>
   </svg>
 </a>""" % html.escape(PLAY)
+
+if LIVE:
+    GET_H2 = "Get Bilingua Tutor"
+    GET_SUB = "Bilingua Tutor is on Google Play. No account, no ads."
+    GET_BTN = BADGE
+    LEGAL_TEST = ""
+else:
+    GET_H2 = "Help test the first release"
+    GET_SUB = "Bilingua Tutor is heading to Google Play. Google asks new apps to run a closed test first, so testers are very welcome."
+    GET_BTN = '<a class="btn" href="/testing.html">Join the closed test</a>'
+    LEGAL_TEST = '<a href="/testing.html">Join the closed test</a> '
 
 if LIVE:
     CTA_PRIMARY = BADGE + '\n        <p class="price-note"><strong>Free to try for 14 days</strong>, then a one-time unlock. No subscription, no ads.</p>'
@@ -169,7 +179,7 @@ def foot():
     <ul class="more">
 {more}
     </ul>
-    <p class="legal"><a href="/privacy-policy.html">Privacy policy</a> <a href="/testing.html">Join the closed test</a> <a href="mailto:{EMAIL}">{EMAIL}</a> <a href="https://kalmarium.com">kalmarium.com</a></p>
+    <p class="legal"><a href="/privacy-policy.html">Privacy policy</a> {LEGAL_TEST}<a href="mailto:{EMAIL}">{EMAIL}</a> <a href="https://kalmarium.com">kalmarium.com</a></p>
     <p>{NAME} is made by Kalmarium Services. Gemma is a trademark of Google LLC. Google Play is a trademark of Google LLC. Not affiliated with any exam body.</p>
   </div>
 </footer>
@@ -279,10 +289,10 @@ def index():
 
   <section id="get">
     <div class="wrap">
-      <h2>Help test the first release</h2>
-      <p class="sub">Bilingua Tutor is heading to Google Play. Google asks new apps to run a closed test first, so testers are very welcome.</p>
+      <h2>{GET_H2}</h2>
+      <p class="sub">{GET_SUB}</p>
       <div class="cta">
-        <a class="btn" href="/testing.html">Join the closed test</a>
+        {GET_BTN}
         <p class="price-note">Questions or feedback? <a href="mailto:{EMAIL}">{EMAIL}</a> - read the <a href="/privacy-policy.html">privacy policy</a>.</p>
       </div>
     </div>
