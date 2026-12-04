@@ -22,7 +22,7 @@ NAME = "Bilingua Tutor"
 EMAIL = "kalmariumservices@gmail.com"
 PKG = "com.bilingua.tutor"
 PLAY = "https://play.google.com/store/apps/details?id=%s&referrer=utm_source%%3Dwebsite%%26utm_medium%%3Dhero" % PKG
-TODAY = "2026-11-24"
+TODAY = "2026-12-05"
 DESC = ("An AI language tutor that explains why. Grammar for Dutch, German, Finnish, Hungarian and English, "
         "plus Lucy, who corrects one thing at a time. No account, no ads.")
 
@@ -161,6 +161,7 @@ def head(title, desc, path, extra=""):
     <a class="brand" href="/"><img src="/img/icon-192.png" width="40" height="40" alt="{NAME} app icon">{NAME}</a>
     <nav aria-label="Main">
       <a href="/#features">Features</a>
+      <a href="/dutch-grammar/">Dutch grammar</a>
       <a href="/#screens">Screenshots</a>
       <a href="/#faq">FAQ</a>
       <a href="/testing.html">Join the test</a>
@@ -432,7 +433,14 @@ if __name__ == "__main__":
     write("testing.html", testing())
     write("privacy-policy.html", privacy())
     write("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % SITE)
-    urls = ["/", "/testing.html", "/privacy-policy.html"]
+    import rules
+    rule_paths = rules.build(head, foot, write, SITE)
+    nf = head("Page not found | Bilingua Tutor", "This page does not exist. Go to the Bilingua Tutor home page or the Dutch grammar map.", "/404.html",
+              '<meta name="robots" content="noindex">\n')
+    write("404.html", nf + '<main id="main" class="wrap doc"><h1>Page not found</h1>'
+          '<p>That page does not exist. Try the <a href="/">home page</a>, the <a href="/dutch-grammar/">Dutch grammar map</a> '
+          'or the <a href="/privacy-policy.html">privacy policy</a>.</p></main>\n' + foot())
+    urls = ["/", "/testing.html", "/privacy-policy.html"] + rule_paths
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join("  <url>\n    <loc>%s%s</loc>\n    <lastmod>%s</lastmod>\n  </url>\n" % (SITE, u, TODAY) for u in urls)
           + "</urlset>\n")
