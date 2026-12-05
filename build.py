@@ -13,6 +13,9 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LIVE = "--live" in sys.argv
+IOS = "--ios" in sys.argv   # only after the App Store version is approved
+IOS_ID = "6843179348"
+APPSTORE = "https://apps.apple.com/app/id" + IOS_ID
 PRIVACY_MD = os.path.join(HERE, "privacy-policy.md")
 if "--privacy" in sys.argv:
     PRIVACY_MD = sys.argv[sys.argv.index("--privacy") + 1]
@@ -60,8 +63,9 @@ else:
     GET_BTN = '<a class="btn" href="/testing.html">Join the closed test</a>'
     LEGAL_TEST = '<a href="/testing.html">Join the closed test</a> '
 
+IOS_BTN = ('<a class="btn" href="%s" rel="noopener">Download on the App Store</a>' % html.escape(APPSTORE)) if IOS else ""
 if LIVE:
-    CTA_PRIMARY = BADGE + '\n        <p class="price-note"><strong>Free to try for 14 days</strong>, then a one-time unlock. No subscription, no ads.</p>'
+    CTA_PRIMARY = BADGE + (' ' + IOS_BTN if IOS_BTN else '') + '\n        <p class="price-note"><strong>Free to try for 14 days</strong>, then a one-time unlock. No subscription, no ads.</p>'
 else:
     CTA_PRIMARY = ('<a class="btn" href="/testing.html">Join the closed test</a>\n'
                    '        <p class="price-note"><strong>Coming to Google Play.</strong> Help test the first release and keep the unlock free.</p>')
@@ -127,6 +131,7 @@ def e(s):
 
 def head(title, desc, path, extra=""):
     url = SITE + path
+    IOS_META = ("<meta name=\"apple-itunes-app\" content=\"app-id=%s\">" % IOS_ID + chr(10)) if IOS else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -136,7 +141,7 @@ def head(title, desc, path, extra=""):
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
 <meta name="theme-color" content="#0a1419">
-<link rel="icon" type="image/png" href="/img/favicon.png">
+{IOS_META}<link rel="icon" type="image/png" href="/img/favicon.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <meta property="og:site_name" content="{NAME}">
 <meta property="og:type" content="website">
@@ -190,13 +195,14 @@ def foot():
 
 
 def jsonld_app():
+    OS_NAMES = "Android, iOS" if IOS else "Android"
     install = f'  "installUrl": "{PLAY}",\n' if LIVE else ""
     return f"""<script type="application/ld+json">
 {{
   "@context": "https://schema.org",
   "@type": "MobileApplication",
   "name": "{NAME}",
-  "operatingSystem": "Android",
+  "operatingSystem": "{OS_NAMES}",
   "applicationCategory": "EducationalApplication",
   "description": "{e(DESC)}",
   "url": "{SITE}/",
