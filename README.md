@@ -17,7 +17,7 @@ Static site for https://tutor.kalmarium.com (GitHub Pages, custom domain). Home 
 
 ## Store links
 
-Both stores are live, so `python build.py` always writes the install links: the official Google Play badge (`img/google-play-badge.png`, unchanged from `C:\dev\kalmarium-factoryrand`, linked with the referrer tag) and a plain "Download on the App Store" button to `https://apps.apple.com/app/id6843179348`. To use Apple's official badge artwork instead, download it from Apple's marketing resources, keep it unchanged and swap it in for `IOS_BTN` in `build.py`.
+Both stores are live, so `python build.py` always writes the install links: the official Google Play badge (`img/google-play-badge.png`, unchanged from `C:\dev\kalmarium-factory\brand`, linked with the referrer tag) and a plain "Download on the App Store" button to `https://apps.apple.com/app/id6843179348`. To use Apple's official badge artwork instead, download it from Apple's marketing resources, keep it unchanged and swap it in for `IOS_BTN` in `build.py`.
 
 ## Rules for the copy
 
