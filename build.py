@@ -140,6 +140,7 @@ def head(title, desc, path, extra=""):
       <a href="/#features">Features</a>
       <a href="/dutch-grammar/">Dutch grammar</a>
       <a href="/#screens">Screenshots</a>
+      <a href="/#pricing">Pricing</a>
       <a href="/#faq">FAQ</a>
       <a href="/#get">Get the app</a>
       <a href="/privacy-policy.html">Privacy</a>
@@ -255,6 +256,19 @@ def index():
           <p>The grammar map and your reviews are free for good. The AI features are free for 14 days, then a single one-time unlock. No subscription. Cloud AI providers you connect bill you directly for usage.</p>
         </article>
       </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <h2>Pricing: try it, then pay once</h2>
+      <p class="sub">The app is free to download. There is no subscription and there are no ads.</p>
+      <ol class="steps">
+        <li><strong>Days 1 to 14: everything is open.</strong> Lucy, the Sentence Lab, drills, voice mode and the Reader's AI help work from your first launch, with no payment details asked. The 14 days are a trial built into the app, not a store subscription trial, so nothing renews and nothing is charged when they end.</li>
+        <li><strong>After day 14: the grammar map and your reviews stay free.</strong> Browsing the rules, the review deck and your own history keep working with no time limit.</li>
+        <li><strong>Keep the AI features with one purchase.</strong> A single one-time unlock through Google Play or the App Store, restorable on the same Google or Apple account. The exact price is shown in your store, in your currency, before you buy.</li>
+      </ol>
+      <p class="price-note">Cloud AI providers you connect with your own key bill you directly for what you use; the on-device model costs nothing to run.</p>
     </div>
   </section>
 
