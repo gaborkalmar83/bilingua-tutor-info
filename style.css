@@ -64,7 +64,7 @@ header.site nav a:hover { color: var(--ink); text-decoration: underline; }
 .btn:hover { filter: brightness(1.06); text-decoration: none; }
 .btn.ghost { background: transparent; color: var(--ink); border: 2px solid var(--line); }
 .badge { display: inline-block; line-height: 0; border-radius: 10px; }
-.badge svg { display: block; height: 56px; width: auto; }
+.badge img { display: block; width: 200px; max-width: 100%; height: auto; }
 .price-note { margin: 0; font-size: 15px; color: var(--muted); }
 .price-note strong { color: var(--ink); }
 .pills { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }

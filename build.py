@@ -12,8 +12,6 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-LIVE = "--live" in sys.argv
-IOS = "--ios" in sys.argv   # only after the App Store version is approved
 IOS_ID = "6843179348"
 APPSTORE = "https://apps.apple.com/app/id" + IOS_ID
 PRIVACY_MD = os.path.join(HERE, "privacy-policy.md")
@@ -29,63 +27,35 @@ TODAY = "2026-12-05"
 DESC = ("An AI language tutor that explains why. Grammar for Dutch, German, Finnish, Hungarian and English, "
         "plus Lucy, who corrects one thing at a time. No account, no ads.")
 
-MAILTO_TEST = ("mailto:%s?subject=%s&body=%s" % (
-    EMAIL,
-    "Bilingua%20Tutor%20closed%20test%20sign-up",
-    "Hi%2C%20I%20would%20like%20to%20test%20Bilingua%20Tutor.%0D%0A%0D%0A"
-    "Google%20account%20email%20I%20use%20in%20the%20Play%20Store%20on%20my%20phone%3A%20%0D%0A"
-    "Phone%20model%20and%20Android%20version%3A%20%0D%0A"
-    "Language%20I%20am%20learning%3A%20%0D%0A%0D%0A"
-    "I%20will%20keep%20the%20app%20installed%20for%20at%20least%2014%20days.%0D%0A"))
-
-BADGE = """<a class="badge" href="%s" aria-label="Get it on Google Play" rel="noopener">
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 56" aria-hidden="true" focusable="false">
-    <rect x="1" y="1" width="198" height="54" rx="9" fill="#000" stroke="#a6a6a6" stroke-width="1.5"/>
-    <g transform="translate(14 6)">
-      <polygon points="2,2 24,22 2,42" fill="#00c4f5"/>
-      <polygon points="2,2 32,18.7 24,22" fill="#00e676"/>
-      <polygon points="24,22 32,18.7 38,22 32,25.3" fill="#ffd400"/>
-      <polygon points="2,42 24,22 32,25.3" fill="#ff3d4a"/>
-    </g>
-    <text x="62" y="21" fill="#fff" font-family="system-ui, Arial, sans-serif" font-size="11" textLength="62" lengthAdjust="spacingAndGlyphs">GET IT ON</text>
-    <text x="62" y="43" fill="#fff" font-family="system-ui, Arial, sans-serif" font-size="24" font-weight="600" textLength="128" lengthAdjust="spacingAndGlyphs">Google Play</text>
-  </svg>
+BADGE = """<a class="badge" href="%s" aria-label="Get it on Google Play: Bilingua Tutor" rel="noopener">
+  <img src="/img/google-play-badge.png" alt="Get it on Google Play" width="646" height="250">
 </a>""" % html.escape(PLAY)
 
-if LIVE:
-    GET_H2 = "Get Bilingua Tutor"
-    GET_SUB = "Bilingua Tutor is on Google Play. No account, no ads."
-    GET_BTN = BADGE
-    LEGAL_TEST = ""
-else:
-    GET_H2 = "Help test the first release"
-    GET_SUB = "Bilingua Tutor is heading to Google Play. Google asks new apps to run a closed test first, so testers are very welcome."
-    GET_BTN = '<a class="btn" href="/testing.html">Join the closed test</a>'
-    LEGAL_TEST = '<a href="/testing.html">Join the closed test</a> '
+IOS_BTN = '<a class="btn" href="%s" rel="noopener">Download on the App Store</a>' % html.escape(APPSTORE)
 
-IOS_BTN = ('<a class="btn" href="%s" rel="noopener">Download on the App Store</a>' % html.escape(APPSTORE)) if IOS else ""
-if LIVE:
-    CTA_PRIMARY = BADGE + (' ' + IOS_BTN if IOS_BTN else '') + '\n        <p class="price-note"><strong>Free to try for 14 days</strong>, then a one-time unlock. No subscription, no ads.</p>'
-else:
-    CTA_PRIMARY = ('<a class="btn" href="/testing.html">Join the closed test</a>\n'
-                   '        <p class="price-note"><strong>Coming to Google Play.</strong> Help test the first release and keep the unlock free.</p>')
+GET_H2 = "Get Bilingua Tutor"
+GET_SUB = "Bilingua Tutor is on Google Play for Android and on the App Store for iPhone and iPad. No account, no ads."
+GET_BTN = BADGE + " " + IOS_BTN
+CTA_PRIMARY = (BADGE + " " + IOS_BTN + "\n"
+               '        <p class="price-note"><strong>Free to try for 14 days</strong>, then a one-time unlock. No subscription, no ads.</p>')
 
 FAQ = [
     ("Is Bilingua Tutor free?",
-     "It is free to download. The grammar map and your reviews stay free with no time limit. The AI features (Lucy, the Sentence Lab, the Reader's AI help and voice mode) are free for 14 days from first launch, then you unlock them once with a single payment through Google Play. There is no subscription. The price is shown in Google Play for your country. If you connect a cloud AI provider with your own key, that provider bills you for what you use; the on-device model costs nothing to run."),
+     "It is free to download. The grammar map and your reviews stay free with no time limit. The AI features (Lucy, the Sentence Lab and, on Android, the Reader's AI help and voice mode) are free for 14 days from first launch, then you unlock them once with a single payment through Google Play or the App Store. There is no subscription. The price is shown in the store for your country. If you connect a cloud AI provider with your own key, that provider bills you for what you use; the on-device model costs nothing to run."),
     ("Do I need an account?",
      "No. There is nothing to sign up for, and the developer runs no server that receives your words, chats, voice, progress or API keys."),
     ("Where does my text and voice go?",
-     "With the on-device model, nowhere: it stays on your phone. If you choose a cloud provider (OpenAI, Anthropic, Google Gemini, OpenRouter, Azure or your own Ollama or LM Studio server), what you write goes straight from your phone to that provider, using your own key, under that provider's terms. Voice mode can use your phone's speech recognition, or a realtime voice provider you configure; in that case microphone audio goes to that provider, and the app asks you to confirm before it is used the first time. Android's own backup can include app data if you have it switched on."),
+     "With the on-device model, nowhere: it stays on your phone. If you choose a cloud provider (OpenAI, Anthropic, Google Gemini, OpenRouter, Azure or your own Ollama or LM Studio server), what you write goes straight from your phone to that provider, using your own key, under that provider's terms. Voice mode (Android only for now) can use your phone's speech recognition, or a realtime voice provider you configure; in that case microphone audio goes to that provider, and the app asks you to confirm before it is used the first time. Android's own backup can include app data if you have it switched on."),
     ("Which languages does it cover?",
      "The grammar map has 343 hand-written rules for Dutch, German, Finnish, Hungarian and English. Lucy and the Sentence Lab work in 18 languages, rules are explained in 13 languages, and the app itself comes in 14 languages."),
     ("Is Lucy a real teacher?",
      "No. Lucy is an AI model and can be wrong. Her answers are labelled as AI-generated, every correction points at a rule you can read yourself, and you can report an answer from inside the app."),
     ("What do I need for the on-device model?",
-     "A recent arm64 phone with about 6 GB of RAM and Wi-Fi for a one-time download of about 2.6 GB. It is slower and less accurate than the large cloud models. The grammar map and reviews work without it."),
+     "On Android, a recent arm64 phone with about 6 GB of RAM and Wi-Fi for a one-time download of about 2.6 GB. It is slower and less accurate than the large cloud models. The grammar map and reviews work without it. On iPhone the on-device model is Apple's, so you need an iPhone with Apple Intelligence switched on; the app downloads no model."),
     ("Does it show ads or track me?",
      "No ads and no account. The developer adds no analytics or tracking software. Libraries from Google that handle purchases can send Google their own technical diagnostics; the privacy policy names them. This website counts page views with a cookie-free script."),
-    ("Is there an iPhone version?", "Not yet. Bilingua Tutor is an Android app."),
+    ("Is there an iPhone version?",
+     "Yes. Bilingua Tutor is on the App Store for iPhone and iPad, and on Google Play for Android. The iPhone app has the grammar map, the Sentence Lab, Lucy and the spaced-repetition reviews. Voice mode is Android only for now. On iPhones with Apple Intelligence, Lucy can run on Apple's on-device model; you can also connect a provider with your own key."),
     ("How is it different from Bilingua Reader?",
      "Bilingua Reader is a separate app from the same developer for reading EPUB and PDF books with a translation under each sentence. Bilingua Tutor is for studying grammar and practising with an AI tutor."),
 ]
@@ -96,13 +66,13 @@ FEATURES = [
     ("Sentence Lab",
      "Write or say a sentence and get a verdict, the corrected version, every word coloured by its role, and the rules you applied or broke. Tap a rule for the full explanation or a drill."),
     ("Lucy, a tutor who talks back",
-     "Chat in the language you are learning, at your level, with a translation under every line. Lucy corrects one mistake per turn, with the rule and the reason, and offers sixteen one-tap actions such as simpler, harder, conjugate, roleplay and fill the gaps. She is an AI and can be wrong."),
+     "Chat in the language you are learning, at your level, with a translation under every line. Lucy corrects one mistake per turn, with the rule and the reason, and offers one-tap actions such as simpler, harder, conjugate, roleplay and fill the gaps. She is an AI and can be wrong."),
     ("Reviews that build themselves",
      "Saved words, sentences and Lucy's corrections become flashcards on their own, scheduled with spaced repetition and a daily reminder. Prefer AnkiDroid? Send the cards there instead."),
     ("Read what you want to read",
-     "Share an article from your browser or paste text, then read it sentence by sentence with translations and word roles, and send any sentence to the Lab or to Lucy."),
+     "On Android, share an article from your browser or paste text, then read it sentence by sentence with translations and word roles, and send any sentence to the Lab or to Lucy."),
     ("Your AI, your choice",
-     "Run Gemma on your phone, or connect OpenAI, Anthropic, Google Gemini, OpenRouter, Azure or your own Ollama or LM Studio server with your own key. Keys are encrypted with the Android Keystore."),
+     "Run Gemma on your Android phone, or Apple's on-device model on an iPhone with Apple Intelligence. Or connect OpenAI, Anthropic, Google Gemini, OpenRouter, Azure or your own Ollama or LM Studio server with your own key. On Android, keys are encrypted with the Android Keystore."),
 ]
 
 SHOTS = [
@@ -131,7 +101,7 @@ def e(s):
 
 def head(title, desc, path, extra=""):
     url = SITE + path
-    IOS_META = ("<meta name=\"apple-itunes-app\" content=\"app-id=%s\">" % IOS_ID + chr(10)) if IOS else ""
+    IOS_META = ("<meta name=\"apple-itunes-app\" content=\"app-id=%s\">" % IOS_ID + chr(10))
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -169,7 +139,7 @@ def head(title, desc, path, extra=""):
       <a href="/dutch-grammar/">Dutch grammar</a>
       <a href="/#screens">Screenshots</a>
       <a href="/#faq">FAQ</a>
-      <a href="/testing.html">Join the test</a>
+      <a href="/#get">Get the app</a>
       <a href="/privacy-policy.html">Privacy</a>
     </nav>
   </div>
@@ -185,8 +155,8 @@ def foot():
     <ul class="more">
 {more}
     </ul>
-    <p class="legal"><a href="/privacy-policy.html">Privacy policy</a> {LEGAL_TEST}<a href="mailto:{EMAIL}">{EMAIL}</a> <a href="https://kalmarium.com">kalmarium.com</a></p>
-    <p>{NAME} is made by Kalmarium Services. Gemma is a trademark of Google LLC. Google Play is a trademark of Google LLC. Not affiliated with any exam body.</p>
+    <p class="legal"><a href="/privacy-policy.html">Privacy policy</a> <a href="mailto:{EMAIL}">{EMAIL}</a> <a href="https://kalmarium.com">kalmarium.com</a></p>
+    <p>{NAME} is made by Kalmarium Services. Gemma is a trademark of Google LLC. Google Play and the Google Play logo are trademarks of Google LLC. Apple, the Apple logo, iPhone, iPad and App Store are trademarks of Apple Inc. Not affiliated with any exam body.</p>
   </div>
 </footer>
 </body>
@@ -195,8 +165,8 @@ def foot():
 
 
 def jsonld_app():
-    OS_NAMES = "Android, iOS" if IOS else "Android"
-    install = f'  "installUrl": "{PLAY}",\n' if LIVE else ""
+    OS_NAMES = "Android, iOS"
+    install = f'  "installUrl": "{PLAY}",\n'
     return f"""<script type="application/ld+json">
 {{
   "@context": "https://schema.org",
@@ -310,40 +280,20 @@ def index():
 
 
 def testing():
-    title = "Join the Bilingua Tutor closed test"
-    desc = "Help test Bilingua Tutor before its Google Play release. Email us the Google account you use on your phone and keep the app installed for 14 days."
+    """The closed test is over. Keep the old address alive with a short note that sends people to the stores."""
+    title = "Bilingua Tutor is now available"
+    desc = "The Bilingua Tutor closed test has ended. The app is on Google Play for Android and on the App Store for iPhone and iPad."
     body = f"""<main id="main" class="wrap doc">
-<h1>Join the Bilingua Tutor closed test</h1>
-<p><em class="updated">Last updated: {TODAY}</em></p>
-<p>Bilingua Tutor is an AI language tutor with a hand-written grammar map for Dutch, German, Finnish, Hungarian and English. Before it goes live on Google Play, Google requires a closed test with real people on real phones. You would be one of them.</p>
-<p><a class="btn" href="{e(MAILTO_TEST)}">Email us to sign up</a></p>
-<p class="note">The button opens your email app with a short message to fill in. We reply with the invite and the opt-in link. Spaces are limited and invites go out in the order we get them.</p>
-
-<h2>What we ask of you</h2>
-<ol class="steps">
-<li><strong>Email us</strong> the Google account (Gmail address) you use in the Play Store on your Android phone, your phone model and Android version, and the language you are learning.</li>
-<li><strong>Join the test group</strong> from the invite we send you, using that same Google account.</li>
-<li><strong>Open the opt-in link</strong> from the invite and tap "Become a tester".</li>
-<li><strong>Install the app from Google Play</strong> using the link on that page.</li>
-<li><strong>Keep it installed and stay opted in for at least 14 days</strong>, and open it a few times. Google counts this, so please do not uninstall early.</li>
-<li><strong>Tell us what you find</strong>: through the feedback option on the Play test page, or by email to <a href="mailto:{EMAIL}">{EMAIL}</a>.</li>
-</ol>
-
-<h2>Good to know before you join</h2>
-<ul>
-<li>You need an Android phone (Android 8 or newer) and a Google account. There is no iPhone version.</li>
-<li>The grammar map and reviews work straight away. The AI tutor can run on your phone with a one-time download of about 2.6 GB over Wi-Fi, which needs a recent arm64 phone with about 6 GB of RAM. Or you can connect an AI provider with your own key.</li>
-<li>Lucy is an AI and can be wrong. Her answers are labelled, and you can report an answer inside the app.</li>
-<li>Testers get the AI unlock for free. During the test you will not be charged.</li>
-<li>If you use a cloud AI provider with your own key, that provider bills you for usage. The on-device model costs nothing.</li>
-</ul>
-
-<h2>What happens to your email</h2>
-<p>We use the address you send only to add you to the test and to write to you about it. It is not shared with anyone else, and we delete it after the test ends. Google receives your Google account address as part of running the closed test, under Google's own privacy policy. See our <a href="/privacy-policy.html">privacy policy</a> for how the app itself handles data.</p>
-<p>Questions? <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+<h1>The closed test has ended</h1>
+<p>Thank you to everyone who helped test Bilingua Tutor. The app is now available to everyone, so there is nothing to sign up for.</p>
+<div class="cta">
+{BADGE} {IOS_BTN}
+</div>
+<p class="note">Free to try for 14 days, then a one-time unlock. No account, no ads. Questions? <a href="mailto:{EMAIL}">{EMAIL}</a></p>
 </main>
 """
-    return head(title, desc, "/testing.html") + body + foot()
+    extra = '<meta name="robots" content="noindex">\n<meta http-equiv="refresh" content="8; url=/">\n'
+    return head(title, desc, "/testing.html", extra) + body + foot()
 
 
 def inline(s):
@@ -446,7 +396,7 @@ if __name__ == "__main__":
     write("404.html", nf + '<main id="main" class="wrap doc"><h1>Page not found</h1>'
           '<p>That page does not exist. Try the <a href="/">home page</a>, the <a href="/dutch-grammar/">Dutch grammar map</a> '
           'or the <a href="/privacy-policy.html">privacy policy</a>.</p></main>\n' + foot())
-    urls = ["/", "/testing.html", "/privacy-policy.html"] + rule_paths
+    urls = ["/", "/privacy-policy.html"] + rule_paths
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join("  <url>\n    <loc>%s%s</loc>\n    <lastmod>%s</lastmod>\n  </url>\n" % (SITE, u, TODAY) for u in urls)
           + "</urlset>\n")

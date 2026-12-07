@@ -1,6 +1,6 @@
 # Privacy Policy - Bilingua Tutor
 
-_Last updated: 2026-11-24. Covers Bilingua Tutor for Android (package `com.bilingua.tutor`), version 1.7._
+_Last updated: 2026-12-07. Covers Bilingua Tutor for Android (package `com.bilingua.tutor`), version 1.7._
 
 Bilingua Tutor is published by **Kalmarium Services**, the controller for the purposes of data protection law. Contact: kalmariumservices@gmail.com
 
@@ -165,7 +165,7 @@ This website (tutor.kalmarium.com) is hosted on GitHub Pages, which receives you
 
 ## Closed test sign-up
 
-If you ask to join the closed test by email, the developer uses the address and details you send only to add you to the test and to write to you about it, and deletes them after the test ends. Google receives your Google account address to run the test, under Google's privacy policy.
+The closed test has ended. If you asked to join it by email, the developer used the address and details you sent only to add you to the test and to write to you about it, and deletes them now that the test has ended. Google received your Google account address to run the test, under Google's privacy policy.
 
 ## Earlier versions
 
