@@ -24,8 +24,8 @@ EMAIL = "kalmariumservices@gmail.com"
 PKG = "com.bilingua.tutor"
 PLAY = "https://play.google.com/store/apps/details?id=%s&referrer=utm_source%%3Dwebsite%%26utm_medium%%3Dhero" % PKG
 TODAY = "2026-12-05"
-DESC = ("An AI language tutor that explains why. Grammar for Dutch, German, Finnish, Hungarian and English, "
-        "plus Lucy, who corrects one thing at a time. No account, no ads.")
+DESC = ("Learn Dutch, German, Finnish, Hungarian and English grammar with the reason behind every rule, "
+        "plus Lucy, an AI tutor. No account, no ads.")
 
 BADGE = """<a class="badge" href="%s" aria-label="Get it on Google Play: Bilingua Tutor" rel="noopener">
   <img src="/img/google-play-badge.png" alt="Get it on Google Play" width="646" height="250">
@@ -80,7 +80,13 @@ FEATURES = [
 SHOTS = [
     ("shot-map.jpg", "The grammar map with Dutch rules grouped by topic and level", "The grammar map"),
     ("shot-rule.jpg", "A rule page with the reason the rule exists and colour-coded examples", "Why the rule exists"),
+    ("shot-lab.jpg", "The Sentence Lab marking a broken Dutch word-order rule and showing the corrected sentence", "See which rule you broke"),
     ("shot-lucy.jpg", "Lucy correcting a Dutch sentence and linking the grammar rule", "One correction at a time"),
+    ("shot-de.jpg", "A German word order rule, the verb bracket, with the reason it exists and colour-coded examples", "German grammar with reasons"),
+    ("shot-fi.jpg", "A Finnish consonant gradation rule with colour-coded examples", "Finnish grammar with reasons"),
+    ("shot-hu.jpg", "A Hungarian definite conjugation rule with examples", "Hungarian grammar with reasons"),
+    ("shot-search.jpg", "Searching the German grammar map for Dativ", "Find any rule in seconds"),
+    ("shot-languages.jpg", "The Languages and level settings: explanation language, second language and CEFR level", "Explained in your language"),
     ("shot-review.jpg", "A flashcard created from a correction", "Reviews that build themselves"),
     ("shot-ai.jpg", "The AI provider screen with the on-device model selected", "Your AI, your choice"),
     ("shot-light.jpg", "The same app in the light Daylight theme", "Light and dark themes"),
@@ -202,7 +208,7 @@ def index():
         f'      <figure><img src="/img/{f}" width="540" height="960" loading="lazy" alt="{e(alt)}"><figcaption>{e(cap)}</figcaption></figure>'
         for f, alt, cap in SHOTS)
     faq = "\n".join(f"      <details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in FAQ)
-    title = "Bilingua Tutor: AI Language Tutor with a Grammar Map"
+    title = "Bilingua Tutor: Learn Dutch, German, Finnish Grammar"
     body = f"""<main id="main">
   <div class="wrap hero">
     <div>
@@ -236,7 +242,7 @@ def index():
   <section id="screens" class="band">
     <div class="wrap">
       <h2>See it in use</h2>
-      <p class="sub">Screenshots from the app on an Android phone.</p>
+      <p class="sub">Screenshots from the app.</p>
       <div class="shots">
 {shots}
       </div>
