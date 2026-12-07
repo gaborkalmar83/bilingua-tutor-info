@@ -31,7 +31,9 @@ BADGE = """<a class="badge" href="%s" aria-label="Get it on Google Play: Bilingu
   <img src="/img/google-play-badge.png" alt="Get it on Google Play" width="646" height="250">
 </a>""" % html.escape(PLAY)
 
-IOS_BTN = '<a class="btn" href="%s" rel="noopener">Download on the App Store</a>' % html.escape(APPSTORE)
+IOS_BTN = ("""<a class="badge badge-apple" href="%s" aria-label="Download on the App Store: Bilingua Tutor" rel="noopener">
+  <img src="/img/app-store-badge.svg" alt="Download on the App Store" width="120" height="40">
+</a>""" % html.escape(APPSTORE))
 
 GET_H2 = "Get Bilingua Tutor"
 GET_SUB = "Bilingua Tutor is on Google Play for Android and on the App Store for iPhone and iPad. No account, no ads."

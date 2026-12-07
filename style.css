@@ -65,6 +65,8 @@ header.site nav a:hover { color: var(--ink); text-decoration: underline; }
 .btn.ghost { background: transparent; color: var(--ink); border: 2px solid var(--line); }
 .badge { display: inline-block; line-height: 0; border-radius: 10px; }
 .badge img { display: block; width: 200px; max-width: 100%; height: auto; }
+.badge-apple img { width: auto; height: 58px; }
+.cta .badge:not(.badge-apple) { margin-left: -13px; } /* the Play badge PNG has built-in clear space; align its edge with the text */
 .price-note { margin: 0; font-size: 15px; color: var(--muted); }
 .price-note strong { color: var(--ink); }
 .pills { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
